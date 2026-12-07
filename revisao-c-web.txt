@@ -1,18 +1,153 @@
-REVISÃO PRÁTICA | C + DESENVOLVIMENTO WEB II
-Exemplos originais para rodar antes da prova. Não são enunciados da avaliação.
+REVISÃO PRÁTICA | C E DESENVOLVIMENTO WEB II
+Os exemplos completos continuam na parte 2. Se estiver com pouco tempo, comece aqui.
 
-1. ESTRUTURA DE DADOS (C)
-Salve a seção como revisao.c. Compile: gcc -std=c11 -Wall -Wextra -pedantic revisao.c -o revisao
-Execute ./revisao (ou .\revisao.exe no PowerShell) e digite: 4 2 9 2 -1
-Esperado: x=20 y=15 *p=20; todos os métodos: -1 0 2 2 4 9.
+==================== PARTE 1: BLOCOS CURTOS ====================
 
-&x é o endereço; *p acessa o valor; v[i] equivale a *(v+i).
-Para uma função alterar o original, passe o endereço (a função recebe uma cópia dele).
-malloc não zera; calloc zera os bytes; realloc pode mover a memória. Use variável temporária:
-em caso de falha, o bloco anterior continua válido. Nunca leia após free ou fora do vetor.
-Bubble troca vizinhos; Selection escolhe o menor; Insertion insere na parte ordenada
-(bom para vetor quase ordenado); Merge intercala; Quick particiona em torno de um pivô.
-O Quick deste exemplo usa o último elemento; entrada já ordenada pode ser o pior caso.
+C / 1. Variável, endereço e ponteiro
+
+    int valor = 10;
+    int *p = &valor;
+    *p = 25;
+
+    &valor  -> endereço da variável
+    p       -> guarda esse endereço
+    *p      -> valor guardado nesse endereço, agora 25
+
+Para alterar uma variável por uma função, passe o endereço:
+
+    void dobrar(int *x) {
+        *x = *x * 2;
+    }
+
+    // Dentro de main:
+    int numero = 5;
+    dobrar(&numero);  // numero vira 10
+
+C / 2. Vetor, laços e limites
+
+    int v[] = {4, 7, 9};
+    int n = 3;
+
+    for (int i = 0; i < n; i++) {
+        printf("%d\n", v[i]);
+    }
+
+    // Mesmo percurso com while:
+    int i = 0;
+    while (i < n) {
+        printf("%d\n", v[i]);
+        i++;
+    }
+
+Primeiro índice: 0. Último: n - 1. v[n] já está FORA.
+Se o código usa v[i + 1], pare em i < n - 1.
+Para ler um inteiro: scanf("%d", &v[i]) deve retornar 1.
+
+C / 3. Reservar, aumentar e liberar memória
+
+    // Dentro de main. Precisa de #include <stdlib.h>.
+    int *v = malloc(3 * sizeof *v);    // reserva espaço para 3 inteiros
+    if (v == NULL) return 1;
+    v[0] = 7;                        // malloc não inicializa os valores
+
+    int *tmp = realloc(v, 4 * sizeof *v);
+    if (tmp == NULL) {
+        free(v);
+        return 1;
+    }
+    v = tmp;                         // realloc pode mudar o endereço
+    v[3] = 0;                        // não conte com o novo espaço zerado
+
+    free(v);
+    v = NULL;                        // não use o vetor depois de liberar
+
+    // Alternativa para criar um NOVO vetor de 3 inteiros já zerados:
+    int *zeros = calloc(3, sizeof *zeros);
+    if (zeros == NULL) return 1;
+    free(zeros);
+
+C / 4. Bubble Sort, o bloco que troca vizinhos
+
+    void bubble(int v[], int n) {
+        for (int fim = n - 1; fim > 0; fim--) {
+            for (int j = 0; j < fim; j++) {
+                if (v[j] > v[j + 1]) {
+                    int aux = v[j];
+                    v[j] = v[j + 1];
+                    v[j + 1] = aux;
+                }
+            }
+        }
+    }
+
+Exemplo [4, 1, 3]: troca 4 com 1 -> [1, 4, 3]; troca 4 com 3 -> [1, 3, 4].
+O maior foi para o fim. Na próxima passada, não precisa olhar essa posição.
+Selection procura o menor / Insertion encaixa a chave na parte ordenada.
+Merge divide e intercala / Quick separa pelo pivô e repete nos dois lados.
+Quase ordenado? Insertion costuma deslocar poucos elementos.
+
+WEB / 1. Como o pedido entra
+
+    app.use(express.urlencoded({ extended: false }));
+
+    // URL /colheitas/7/editar -> req.params.id === "7"
+    // <input name="talhao">  -> req.body.talhao
+    // ?busca=banana         -> req.query.busca
+
+Formulário envia texto. Antes de salvar, faça trim, valide e converta números.
+No EJS, <%= item.talhao %> imprime com escape; <% ... %> executa lógica.
+
+WEB / 2. LISTAR (Read)
+
+    router.get('/', c.listar);
+
+    const itens = await Colheita.findAll();
+    res.render('lista', { itens });
+
+GET consulta; o EJS recebe a lista que foi passada para res.render.
+
+WEB / 3. ADICIONAR (Create)
+
+    router.post('/', c.criar);
+
+    const dados = validar(req.body);
+    if (!dados) return res.status(400).send('Confira os campos.');
+    await Colheita.create(dados);
+    res.redirect(303, '/colheitas');
+
+O formulário usa method="post" e action="/colheitas".
+
+WEB / 4. EDITAR (Update)
+
+    router.post('/:id/editar', c.atualizar);
+
+    const item = await Colheita.findByPk(req.params.id);
+    if (!item) return res.sendStatus(404);
+    const dados = validar(req.body);
+    if (!dados) return res.status(400).send('Confira os campos.');
+    await item.update(dados);
+    res.redirect(303, '/colheitas');
+
+WEB / 5. EXCLUIR (Delete)
+
+    router.post('/:id/excluir', c.excluir);
+
+    const item = await Colheita.findByPk(req.params.id);
+    if (!item) return res.sendStatus(404);
+    await item.destroy();
+    res.redirect(303, '/colheitas');
+
+Use POST no formulário de exclusão, não um link GET. O formulário HTML
+só envia GET ou POST; em uma API você pode definir uma rota DELETE.
+No projeto completo, req.colheita já vem pronta de router.param('id', ...).
+400 = entrada inválida. 404 = registro não existe. 303 = redireciona para a lista.
+
+==================== PARTE 2: EXEMPLOS COMPLETOS ====================
+
+C: salve o bloco como revisao.c.
+Compile: gcc -std=c11 -Wall -Wextra -pedantic revisao.c -o revisao
+Execute ./revisao (ou .\revisao.exe no PowerShell). Digite: 4 2 9 2 -1
+Resultado de cada ordenação: -1 0 2 2 4 9
 
 ----- revisao.c -----
 #include <stdio.h>
