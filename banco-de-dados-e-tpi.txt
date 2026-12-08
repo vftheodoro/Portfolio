@@ -1,0 +1,442 @@
+REVISÃO RÁPIDA — BANCO DE DADOS E TPI (JAVA / SPRING BOOT)
+=========================================================
+
+Use o índice do próprio navegador: procure por A1, B1, etc.
+Os dados são fictícios. Rode os comandos só num banco de teste.
+
+A1. SQL: criar tabelas e carregar dados
+A2. SQL: consultar, adicionar, editar e apagar
+A3. SQL: JOIN, GROUP BY e HAVING
+A4. SQL: transação e pegadinhas
+B1. Spring: criar o projeto
+B2. Spring: código completo do CRUD
+B3. Spring: testar pela API
+B4. Spring: atalhos de prova
+
+
+A1. SQL — CRIAR AS TABELAS E INSERIR DADOS
+========================================
+
+Exemplo em MySQL. Execute este bloco uma vez num esquema vazio.
+A tabela pai vem primeiro (clientes). A filha vem depois (pedidos).
+
+CREATE TABLE clientes (
+    id INT PRIMARY KEY,
+    nome VARCHAR(80) NOT NULL,
+    email VARCHAR(120) NOT NULL UNIQUE
+);
+
+CREATE TABLE pedidos (
+    id INT PRIMARY KEY,
+    cliente_id INT NOT NULL,
+    valor DECIMAL(10, 2) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'ABERTO',
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id)
+);
+
+INSERT INTO clientes (id, nome, email)
+VALUES
+    (1, 'Ana', 'ana@example.com'),
+    (2, 'Bruno', 'bruno@example.com'),
+    (3, 'Carla', 'carla@example.com');
+
+INSERT INTO pedidos (id, cliente_id, valor, status)
+VALUES
+    (101, 1, 80.00, 'PAGO'),
+    (102, 1, 40.00, 'ABERTO'),
+    (103, 2, 60.00, 'PAGO');
+
+Como ler a relação:
+- Um cliente pode ter vários pedidos (1:N).
+- PK = identifica uma linha da própria tabela.
+- FK = aponta para uma linha de outra tabela.
+- cliente_id = 999 falha no INSERT se não há cliente 999.
+- Ana tem dois pedidos, Bruno tem um, Carla não tem nenhum.
+- Em N:N, crie uma tabela intermediária com duas FKs.
+  Ex.: aluno_disciplina(aluno_id, disciplina_id), com PK composta.
+
+
+A2. SQL — BLOQUINHOS DE CRUD
+===========================
+
+CONSULTAR — SELECT
+
+SELECT id, nome
+FROM clientes
+WHERE nome LIKE 'A%'
+ORDER BY nome ASC;
+
+Resultado: Ana. % aceita zero ou mais caracteres.
+
+ADICIONAR — INSERT
+
+INSERT INTO clientes (id, nome, email)
+VALUES (4, 'Diego', 'diego@example.com');
+
+EDITAR — UPDATE
+
+UPDATE clientes
+SET email = 'diego.novo@example.com'
+WHERE id = 4;
+
+APAGAR — DELETE
+
+DELETE FROM clientes
+WHERE id = 4;
+
+Faça o SELECT com o mesmo WHERE antes de editar ou apagar:
+
+SELECT *
+FROM clientes
+WHERE id = 4;
+
+Sem WHERE, UPDATE modifica todas as linhas e DELETE tenta apagar todas.
+Não apague Ana enquanto houver pedidos ligados a ela: a FK impede.
+
+
+A3. SQL — JUNÇÕES E TOTAIS
+=========================
+
+PEDIDOS COM O NOME DO CLIENTE — INNER JOIN
+
+SELECT p.id AS pedido, c.nome, p.valor
+FROM pedidos p
+INNER JOIN clientes c ON c.id = p.cliente_id
+ORDER BY p.id;
+
+Saem três linhas: Ana, Ana e Bruno.
+
+TODOS OS CLIENTES, INCLUSIVE SEM PEDIDO — LEFT JOIN
+
+SELECT c.id, c.nome, COUNT(p.id) AS quantidade,
+       COALESCE(SUM(p.valor), 0) AS total
+FROM clientes c
+LEFT JOIN pedidos p ON p.cliente_id = c.id
+GROUP BY c.id, c.nome
+ORDER BY c.id;
+
+Resultado: Ana 2 / 120; Bruno 1 / 60; Carla 0 / 0.
+COUNT(p.id) não conta NULL. COUNT(*) contaria a linha da Carla.
+COALESCE troca o SUM nulo por zero.
+
+SOMENTE QUEM TEM PELO MENOS DOIS PEDIDOS — HAVING
+
+SELECT c.id, c.nome, COUNT(p.id) AS quantidade
+FROM clientes c
+INNER JOIN pedidos p ON p.cliente_id = c.id
+GROUP BY c.id, c.nome
+HAVING COUNT(p.id) >= 2;
+
+Resultado: Ana.
+
+CLIENTES SEM PEDIDO — IS NULL
+
+SELECT c.nome
+FROM clientes c
+LEFT JOIN pedidos p ON p.cliente_id = c.id
+WHERE p.id IS NULL;
+
+Resultado: Carla.
+
+TOTAL PAGO POR CLIENTE SEM PERDER OS CLIENTES COM ZERO
+
+SELECT c.id, c.nome, COALESCE(SUM(p.valor), 0) AS total_pago
+FROM clientes c
+LEFT JOIN pedidos p ON p.cliente_id = c.id
+                   AND p.status = 'PAGO'
+GROUP BY c.id, c.nome
+ORDER BY c.id;
+
+Resultado: Ana 80; Bruno 60; Carla 0.
+Pôr p.status = 'PAGO' no WHERE tiraria Carla do resultado.
+WHERE filtra linhas antes de agrupar; HAVING filtra grupos.
+
+
+A4. SQL — TRANSAÇÃO E PEGADINHAS
+===============================
+
+START TRANSACTION;
+
+UPDATE pedidos
+SET status = 'PAGO'
+WHERE id = 102;
+
+SELECT id, status
+FROM pedidos
+WHERE id = 102;
+
+ROLLBACK;
+
+SELECT id, status
+FROM pedidos
+WHERE id = 102;
+
+No meio aparece PAGO; após o ROLLBACK volta para ABERTO.
+Use COMMIT no lugar de ROLLBACK quando quiser confirmar a alteração.
+Teste com tabelas transacionais (ex.: InnoDB); não conte com
+ROLLBACK para desfazer CREATE/DROP TABLE no MySQL.
+
+Revisão de 30 segundos:
+- NULL: use IS NULL ou IS NOT NULL, nunca = NULL.
+- DISTINCT tira duplicatas do resultado, não da tabela.
+- DELETE apaga linhas; DROP TABLE apaga a estrutura e os dados.
+- 1FN: valor atômico por campo; 2FN: atributo não chave depende
+  da chave toda; 3FN: evite depender de outro atributo não chave.
+  Ex.: guarde o nome do cliente em clientes, não repetido em pedidos.
+
+
+B1. TPI — CRIAR O PROJETO SPRING BOOT
+===================================
+
+Em https://start.spring.io, escolha Maven, Java 17 ou 21, pacote
+com.exemplo.revisao e as dependências Spring Web, Spring Data JPA
+e H2 Database. Extraia a pasta do projeto e mantenha o pom.xml gerado.
+O H2 roda só em memória neste exemplo; não precisa instalar MySQL.
+Os exemplos da parte A são independentes deste projeto.
+
+Separe cada bloco abaixo no arquivo indicado. Não copie os títulos
+"Arquivo:" para dentro do código.
+
+
+B2. TPI — CÓDIGO COMPLETO DO CRUD
+================================
+
+Arquivo: src/main/java/com/exemplo/revisao/RevisaoApplication.java
+----------------------------------------------------------------
+
+package com.exemplo.revisao;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class RevisaoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(RevisaoApplication.class, args);
+    }
+}
+
+
+Arquivo: src/main/java/com/exemplo/revisao/Cliente.java
+----------------------------------------------------
+
+package com.exemplo.revisao;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
+public class Cliente {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String nome;
+    private String email;
+
+    protected Cliente() {
+    }
+
+    public Cliente(String nome, String email) {
+        this.nome = nome;
+        this.email = email;
+    }
+
+    public Long getId() { return id; }
+    public String getNome() { return nome; }
+    public String getEmail() { return email; }
+
+    public void atualizar(String nome, String email) {
+        this.nome = nome;
+        this.email = email;
+    }
+}
+
+
+Arquivo: src/main/java/com/exemplo/revisao/ClienteRepository.java
+--------------------------------------------------------------
+
+package com.exemplo.revisao;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ClienteRepository extends JpaRepository<Cliente, Long> {
+}
+
+
+Arquivo: src/main/java/com/exemplo/revisao/ClienteService.java
+-----------------------------------------------------------
+
+package com.exemplo.revisao;
+
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+public class ClienteService {
+
+    private final ClienteRepository repository;
+
+    public ClienteService(ClienteRepository repository) {
+        this.repository = repository;
+    }
+
+    public List<Cliente> listar() {
+        return repository.findAll();
+    }
+
+    public Cliente buscar(Long id) {
+        return repository.findById(id).orElseThrow(() ->
+            new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
+    }
+
+    public Cliente adicionar(String nome, String email) {
+        validar(nome, email);
+        return repository.save(new Cliente(nome, email));
+    }
+
+    public Cliente editar(Long id, String nome, String email) {
+        Cliente cliente = buscar(id);
+        validar(nome, email);
+        cliente.atualizar(nome, email);
+        return repository.save(cliente);
+    }
+
+    public void remover(Long id) {
+        repository.delete(buscar(id));
+    }
+
+    private void validar(String nome, String email) {
+        if (nome == null || nome.isBlank() || email == null || email.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                "Nome e e-mail são obrigatórios");
+        }
+    }
+}
+
+
+Arquivo: src/main/java/com/exemplo/revisao/ClienteController.java
+--------------------------------------------------------------
+
+package com.exemplo.revisao;
+
+import java.net.URI;
+import java.util.List;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/clientes")
+public class ClienteController {
+
+    private final ClienteService service;
+
+    public ClienteController(ClienteService service) {
+        this.service = service;
+    }
+
+    public record ClienteEntrada(String nome, String email) {}
+
+    // LISTAR
+    @GetMapping
+    public List<Cliente> listar() {
+        return service.listar();
+    }
+
+    // BUSCAR UM
+    @GetMapping("/{id}")
+    public Cliente buscar(@PathVariable("id") Long id) {
+        return service.buscar(id);
+    }
+
+    // ADICIONAR
+    @PostMapping
+    public ResponseEntity<Cliente> adicionar(@RequestBody ClienteEntrada entrada) {
+        Cliente cliente = service.adicionar(entrada.nome(), entrada.email());
+        return ResponseEntity.created(URI.create("/clientes/" + cliente.getId()))
+                             .body(cliente);
+    }
+
+    // EDITAR
+    @PutMapping("/{id}")
+    public Cliente editar(@PathVariable("id") Long id,
+                          @RequestBody ClienteEntrada entrada) {
+        return service.editar(id, entrada.nome(), entrada.email());
+    }
+
+    // APAGAR
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> remover(@PathVariable("id") Long id) {
+        service.remover(id);
+        return ResponseEntity.noContent().build();
+    }
+}
+
+
+Arquivo: src/main/resources/application.properties
+---------------------------------------------------
+
+spring.datasource.url=jdbc:h2:mem:revisao
+spring.jpa.hibernate.ddl-auto=create-drop
+
+
+B3. TPI — RODAR E TESTAR
+=======================
+
+Windows: .\mvnw.cmd spring-boot:run
+Linux/macOS: ./mvnw spring-boot:run
+
+No Postman, Insomnia ou cliente HTTP que você usar:
+1. POST http://localhost:8080/clientes
+   Content-Type: application/json
+   {"nome":"Ana","email":"ana@example.com"}
+   Esperado: 201 Created, Location e JSON com id.
+
+2. GET http://localhost:8080/clientes
+   Esperado: 200 OK e a lista com Ana.
+
+3. PUT http://localhost:8080/clientes/1
+   Content-Type: application/json
+   {"nome":"Ana Silva","email":"ana@example.com"}
+   Esperado: 200 OK. Use o id retornado no POST se for outro.
+
+4. DELETE http://localhost:8080/clientes/1
+   Esperado: 204 No Content. Não retorna JSON.
+
+5. GET http://localhost:8080/clientes/1
+   Esperado: 404 Not Found depois de apagar o cliente.
+
+6. POST http://localhost:8080/clientes
+   Content-Type: application/json
+   {"nome":"","email":"ana@example.com"}
+   Esperado: 400 Bad Request.
+
+
+B4. TPI — O QUE DECORAR
+======================
+
+Controller: recebe HTTP.          Ex.: PUT /clientes/1
+Service: aplica a regra.          Ex.: busca por id, valida, atualiza
+Repository: acessa o banco.       Ex.: findById(), save()
+Entity: representa o registro.    Ex.: Cliente com @Id
+DTO: descreve os dados do pedido. Ex.: ClienteEntrada sem id
+
+@PathVariable: valor do caminho.  Ex.: /clientes/1        -> id = 1
+@RequestParam: valor da query.   Ex.: /clientes?nome=Ana -> nome = Ana
+@RequestBody: o conteúdo JSON.   Ex.: {"nome":"Ana",...}
+PUT: neste CRUD, recebe nome e e-mail para substituir os dois campos.
+PATCH: alteração parcial; precisaria de lógica separada.
+400 = entrada inválida; 404 = id inexistente; 201 = criado; 204 = sem corpo.
+
+Treino de um minuto: explique o que acontece se rodar PUT para um ID
+que não existe. Depois explique por que COUNT(*) engana no LEFT JOIN.
+
+Referências:
+https://spring.io/guides/gs/rest-service
+https://spring.io/guides/gs/accessing-data-jpa
+https://dev.mysql.com/doc/refman/8.4/en/join.html
