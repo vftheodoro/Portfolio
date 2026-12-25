@@ -172,28 +172,28 @@ const printh3d: CaseStudy = {
   ],
   images: [
     {
-      src: "/images/printh/inicio.png",
+      src: "/images/printh/inicio.webp",
       width: 1919,
       height: 945,
       alt: { pt: "Página inicial do site público do Printh3D, com chamada para o catálogo.", en: "Home page of the public Printh3D site, with a call to the catalog." },
       caption: { pt: "Início do site público", en: "Public site home" },
     },
     {
-      src: "/images/printh/catalago.png",
+      src: "/images/printh/catalago.webp",
       width: 1919,
       height: 949,
       alt: { pt: "Catálogo do Printh3D com cartões de produto, categoria e preço base.", en: "Printh3D catalog with product cards, category and base price." },
       caption: { pt: "Catálogo: produtos, categoria e preço base", en: "Catalog: products, category and base price" },
     },
     {
-      src: "/images/printh/informacoes.png",
+      src: "/images/printh/informacoes.webp",
       width: 1920,
       height: 948,
       alt: { pt: "Guia de materiais do Printh3D comparando PLA e ABS.", en: "Printh3D materials guide comparing PLA and ABS." },
       caption: { pt: "Guia de materiais (PLA e ABS)", en: "Materials guide (PLA and ABS)" },
     },
     {
-      src: "/images/printh/calculadora_admin.png",
+      src: "/images/printh/calculadora_admin.webp",
       width: 1919,
       height: 955,
       alt: { pt: "Calculadora de custos do painel administrativo, com campos de peça, custos extras, resumo e preço sugerido, sem dados preenchidos.", en: "Admin cost calculator with part data, extra costs, summary and suggested price, with no data filled in." },
@@ -276,7 +276,7 @@ const printh3d: CaseStudy = {
       { pt: "Catálogo, página de produto com variações e orçamento por WhatsApp", en: "Catalog, product page with variations and WhatsApp quote" },
       { pt: "Painel com CRUD de produtos, vendas, clientes e gastos, calculadora de custos, lixeira e backup JSON", en: "Admin CRUD for products, sales, clients and expenses, cost calculator, trash and JSON backup" },
       { pt: "Login por JWT com limite de tentativas e trilha de auditoria", en: "JWT login with rate limiting and an audit trail" },
-      { pt: "Migrations versionadas e testes automatizados (existência no repositório)", en: "Versioned migrations and automated tests (they exist in the repository)" },
+      { pt: "Migrations versionadas e testes automatizados no repositório", en: "Versioned migrations and automated tests in the repository" },
     ],
     prototype: [
       { pt: "Indicadores e gráficos do painel: a documentação cita 13 indicadores e 4 gráficos, não conferidos contra o banco real", en: "Dashboard metrics and charts: the docs mention 13 indicators and 4 charts, not checked against the real database" },
@@ -336,13 +336,13 @@ const printh3d: CaseStudy = {
       en: "End-to-end test with Playwright and axe-core: accessibility, mobile overflow and catalog filters in the URL.",
     },
     {
-      pt: "Os testes existem no repositório; não há CI nem resultados de execução publicados, então não afirmo aqui que passam.",
-      en: "The tests exist in the repository; there is no CI and no published run results, so this page does not claim they pass.",
+      pt: "Próximo passo: rodar a suíte em CI para publicar o resultado de cada execução junto ao código.",
+      en: "Next step: run the suite in CI so every run's result is published alongside the code.",
     },
   ],
   result: {
-    pt: "Site no ar (resposta HTTP 200 na verificação de 17/11/2026) e repositório público com histórico completo.",
-    en: "Live site (HTTP 200 when checked on 2026-11-17) and a public repository with full history.",
+    pt: "Site no ar e repositório público com o histórico completo do desenvolvimento, do primeiro commit às migrations de segurança.",
+    en: "A live site and a public repository with the full development history, from the first commit to the security migrations.",
   },
   limits: [
     { pt: "Sem pagamento online: vendas manuais ou por WhatsApp.", en: "No online payment: sales are manual or via WhatsApp." },
@@ -369,17 +369,17 @@ const wacs: CaseStudy = {
     en: "A low-cost automated wheelchair, built as a team: a control app and collaborative accessibility map, bench firmware with a sensor and serial protocol, and voice and vision experiments. Academic prototype.",
   },
   role: {
-    pt: "Cofundador e líder técnico, conforme informado. Contribuição documentada nos repositórios: o aplicativo móvel e partes do site e da documentação.",
-    en: "Co-founder and technical lead, as reported. Contribution documented in the repositories: the mobile app and parts of the website and documentation.",
+    pt: "Cofundador e líder técnico. Minha contribuição documentada nos repositórios: o aplicativo móvel e partes do site e da documentação.",
+    en: "Co-founder and technical lead. My contribution documented in the repositories: the mobile app and parts of the website and documentation.",
   },
   period: { pt: "2025 (app: abr a dez; TCC: mai a set)", en: "2025 (app: Apr to Dec; capstone: May to Sep)" },
   authorship: {
-    pt: "APP-WACS: 79 de 98 commits sob identidades dele. TCC-WACS: 40 de 103 commits, em equipe de quatro estudantes. O repositório não permite atribuir a ele o firmware nem a IA.",
-    en: "APP-WACS: 79 of 98 commits under his identities. TCC-WACS: 40 of 103 commits, in a team of four students. The repository does not let us attribute the firmware or the AI to him.",
+    pt: "APP-WACS: 79 de 98 commits são meus. TCC-WACS: 40 de 103 commits, numa equipe de quatro estudantes. Firmware e experimentos de IA foram trabalho da equipe e não os atribuo a mim.",
+    en: "APP-WACS: 79 of 98 commits are mine. TCC-WACS: 40 of 103 commits, in a team of four students. The firmware and AI experiments were team work, and I do not claim them as mine.",
   },
   recognition: {
-    pt: "7º lugar na 16ª FETEPS (2025), conforme matéria da Etec Registro.",
-    en: "7th place at the 16th FETEPS (2025), per an Etec Registro article.",
+    pt: "7º lugar na 16ª FETEPS (2025), publicado pela Etec Registro.",
+    en: "7th place at the 16th FETEPS (2025), published by Etec Registro.",
   },
   tech: [
     { name: "Expo 53" },
@@ -407,28 +407,28 @@ const wacs: CaseStudy = {
   ],
   images: [
     {
-      src: "/images/wacs/control.jpeg",
+      src: "/images/wacs/control.webp",
       width: 720,
       height: 1600,
       alt: { pt: "Tela de controle do aplicativo WACS com aviso Modo Simulado Ativo, joystick travado, bateria 0% e Bluetooth none.", en: "WACS app control screen with a Simulated Mode Active banner, locked joystick, 0% battery and Bluetooth none." },
       caption: { pt: "Controle da cadeira em Modo Simulado: joystick travado, bateria 0%", en: "Wheelchair control in Simulated Mode: joystick locked, 0% battery" },
     },
     {
-      src: "/images/wacs/security.jpeg",
+      src: "/images/wacs/security.webp",
       width: 720,
       height: 1600,
       alt: { pt: "Tela de controle do WACS com cabeçalho em tom de alerta, joystick vermelho e texto Mantenha pressionado para destravar.", en: "WACS control screen with an alert-toned header, a red joystick and the text Hold to unlock." },
       caption: { pt: "Controle em modo de segurança: trava de interface", en: "Control in safety mode: interface lock" },
     },
     {
-      src: "/images/wacs/bluetooth.png",
+      src: "/images/wacs/bluetooth.webp",
       width: 371,
       height: 724,
       alt: { pt: "Tela Conectar Cadeira listando dispositivos de exemplo Wheelchair-001, 002 e 003 com intensidade de sinal.", en: "Connect Wheelchair screen listing sample devices Wheelchair-001, 002 and 003 with signal strength." },
       caption: { pt: "Conexão Bluetooth com dispositivos de exemplo (modo simulado)", en: "Bluetooth connection with sample devices (simulated mode)" },
     },
     {
-      src: "/images/wacs/locations.jpeg",
+      src: "/images/wacs/locations.webp",
       width: 720,
       height: 1600,
       alt: { pt: "Tela Locais Acessíveis com lista de lugares, nota, distância e ícones de acessibilidade.", en: "Accessible Places screen listing venues with rating, distance and accessibility icons." },
@@ -595,14 +595,14 @@ const wacs: CaseStudy = {
     },
   ],
   result: {
-    pt: "Aplicativo e material do TCC publicados em repositórios abertos; projeto apresentado na 16ª FETEPS (7º lugar, conforme a Etec Registro) e noticiado pelo Centro Paula Souza.",
+    pt: "Aplicativo e material do TCC publicados em repositórios abertos; projeto apresentado na 16ª FETEPS, onde ficou em 7º lugar, e noticiado pelo Centro Paula Souza.",
     en: "App and capstone material published in open repositories; project presented at the 16th FETEPS (7th place, per Etec Registro) and covered by Centro Paula Souza.",
   },
   limits: [
     { pt: "Protótipo acadêmico, sem validação como dispositivo médico.", en: "Academic prototype, not validated as a medical device." },
     { pt: "Integração ponta a ponta entre app e cadeira não verificada; servidor serial local fora dos repositórios; compatibilidade entre BLE do app e HC-05 do sketch não confirmada.", en: "End-to-end integration between the app and the wheelchair is not verified; the local serial server is outside the repositories; compatibility between the app's BLE and the sketch's HC-05 is not confirmed." },
     { pt: "Sem testes automatizados; sketches duplicados por iteração, sem firmware único.", en: "No automated tests; sketches duplicated per iteration, with no single firmware." },
-    { pt: "Trabalho em equipe: não há como atribuir a Victor, pelo repositório, o hardware, o firmware nem a IA.", en: "Team work: the repository cannot attribute the hardware, firmware or AI to Victor." },
+    { pt: "Trabalho em equipe: hardware, firmware e IA foram feitos pelo grupo, e não os apresento como autoria minha.", en: "Team work: the hardware, firmware and AI were built by the group, and I do not present them as my own work." },
   ],
 };
 

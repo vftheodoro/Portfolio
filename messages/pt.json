@@ -28,7 +28,7 @@
     "status": "Aberto a oportunidades",
     "name": "Victor Theodoro",
     "role": "Engenheiro de Software Júnior",
-    "headline": "Backend & Full Stack | Cloud, Automação e IA Aplicada | TypeScript, Node.js, React | Fundador da BYTHE",
+    "headline": "Backend & Full Stack · TypeScript, Node.js e React · Automação e IA aplicada · Fundador da BYTHE",
     "lead": "Resolvo problemas reais com engenharia de software: entendo o contexto, projeto a solução e entrego sistemas web, APIs e automações com TypeScript, Node.js e React.",
     "stack_label": "Tecnologias principais",
     "cta_projects": "Ver projetos",
@@ -109,7 +109,7 @@
       "period": "2025",
       "role": "Projeto multidisciplinar",
       "title": "WACS",
-      "description": "Sistema de tecnologia assistiva para cadeiras de rodas, desenvolvido em equipe na Etec Registro. Combina aplicativo mobile, hardware com Arduino e mapeamento de acessibilidade; protótipo acadêmico apresentado na FETEPS (7º lugar, conforme informado).",
+      "description": "Sistema de tecnologia assistiva para cadeiras de rodas, desenvolvido em equipe na Etec Registro. Combina aplicativo mobile, hardware com Arduino e mapeamento de acessibilidade; protótipo acadêmico que ficou em 7º lugar na 16ª FETEPS.",
       "skills": ["React Native", "Arduino", "Bluetooth", "Firebase", "Software + hardware"],
       "cta": "Ver em projetos"
     },
@@ -117,7 +117,7 @@
       "period": "2026",
       "role": "Experiência anterior",
       "title": "Professor e instrutor de Tecnologia e Informática",
-      "description": "Atuou como professor e instrutor de Tecnologia e Informática em cursos de qualificação profissional, em iniciativas ligadas ao Centro Paula Souza e ao Fundo Social, em períodos de 2026. A experiência reforçou a comunicação técnica e didática."
+      "description": "Dei aulas de Tecnologia e Informática em cursos de qualificação profissional, como Excel Básico e Informática Básica, em iniciativas ligadas ao Centro Paula Souza e ao Fundo Social, em períodos de 2026. A experiência fortaleceu minha comunicação técnica: explicar com clareza, para públicos diferentes, o que construo."
     }
   },
   "contact": {

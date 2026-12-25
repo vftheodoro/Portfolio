@@ -10,6 +10,7 @@ export default function JsonLd({ locale }: { locale: "pt" | "en" }) {
         "@type": "Person",
         "@id": `${BASE}/#person`,
         name: "Victor Theodoro",
+        alternateName: "vftheodoro",
         url: `${BASE}/${locale}`,
         jobTitle: en ? "Junior Software Engineer" : "Engenheiro de Software Júnior",
         description: en
@@ -18,7 +19,8 @@ export default function JsonLd({ locale }: { locale: "pt" | "en" }) {
         sameAs: ["https://github.com/vftheodoro", "https://www.linkedin.com/in/vftheodoro/", "https://bythe.tech"],
         image: `${BASE}/og-image.jpg`,
         worksFor: { "@type": "Organization", name: "BYTHE", url: "https://bythe.tech" },
-        knowsAbout: ["TypeScript", "Node.js", "React", "Next.js", "PostgreSQL", "Supabase"],
+        knowsAbout: ["TypeScript", "Node.js", "React", "Next.js", "React Native", "Expo", "PostgreSQL", "Supabase", "Firebase", "Arduino"],
+        address: { "@type": "PostalAddress", addressRegion: "SP", addressCountry: "BR" },
         alumniOf: [
           { "@type": "EducationalOrganization", name: "Etec Registro" },
           { "@type": "EducationalOrganization", name: "Fatec Registro" },

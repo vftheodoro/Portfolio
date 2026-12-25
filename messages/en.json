@@ -28,7 +28,7 @@
     "status": "Open to opportunities",
     "name": "Victor Theodoro",
     "role": "Junior Software Engineer",
-    "headline": "Backend & Full Stack | Cloud, Automation & Applied AI | TypeScript, Node.js, React | Founder at BYTHE",
+    "headline": "Backend & Full Stack · TypeScript, Node.js and React · Automation and applied AI · Founder of BYTHE",
     "lead": "I solve real problems with software engineering: I understand the context, design the solution and deliver web systems, APIs and automations with TypeScript, Node.js and React.",
     "stack_label": "Main technologies",
     "cta_projects": "View projects",
@@ -109,7 +109,7 @@
       "period": "2025",
       "role": "Multidisciplinary project",
       "title": "WACS",
-      "description": "Assistive technology system for wheelchairs, built by a team at Etec Registro. It combines a mobile app, Arduino hardware and accessibility mapping; academic prototype presented at FETEPS (7th place, as reported).",
+      "description": "Assistive technology system for wheelchairs, built by a team at Etec Registro. It combines a mobile app, Arduino hardware and accessibility mapping; academic prototype that placed 7th at the 16th FETEPS.",
       "skills": ["React Native", "Arduino", "Bluetooth", "Firebase", "Software + hardware"],
       "cta": "See in projects"
     },
@@ -117,7 +117,7 @@
       "period": "2026",
       "role": "Previous experience",
       "title": "Technology and Computing teacher and instructor",
-      "description": "Worked as a Technology and Computing teacher and instructor in professional qualification courses, in initiatives tied to Centro Paula Souza and Fundo Social, during periods in 2026. The experience strengthened technical and teaching communication."
+      "description": "I taught Technology and Computing in professional qualification courses, such as Basic Excel and Basic Computing, in initiatives tied to Centro Paula Souza and Fundo Social, during periods in 2026. It sharpened my technical communication: explaining what I build clearly, to very different audiences."
     }
   },
   "contact": {
